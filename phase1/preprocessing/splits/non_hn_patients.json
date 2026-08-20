@@ -1,0 +1,543 @@
+[
+  {
+    "patient": "NH0001",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0002",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0003",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0004",
+    "organs": [
+      "BODY",
+      "RT_LUNG",
+      "BREAST",
+      "LT_LUNG",
+      "THORAX",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0005",
+    "organs": [
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0006",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0007",
+    "organs": [
+      "PELVIS",
+      "LT_KIDNEY",
+      "PTV_D10",
+      "RT_KIDNEY",
+      "BOWEL",
+      "DPTVIILIAC",
+      "RINGL2",
+      "SPLEEN",
+      "DPTVD10",
+      "RINGIILIACBONE",
+      "RING2CM",
+      "PTVL2MAR1",
+      "PTV_LT_ILIAC",
+      "Metal"
+    ]
+  },
+  {
+    "patient": "NH0008",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0009",
+    "organs": [
+      "PELVIS",
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0010",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0011",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0012",
+    "organs": [
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0013",
+    "organs": [
+      "BODY",
+      "PTV_D6",
+      "THORAX"
+    ]
+  },
+  {
+    "patient": "NH0014",
+    "organs": [
+      "PELVIS",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0015",
+    "organs": [
+      "Metal",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0016",
+    "organs": [
+      "PELVIS",
+      "RT_FEMUR",
+      "BOWEL",
+      "PRVMAR1",
+      "GTV",
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0017",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0018",
+    "organs": [
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0019",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0020",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0021",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0022",
+    "organs": []
+  },
+  {
+    "patient": "NH0023",
+    "organs": [
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0024",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0025",
+    "organs": [
+      "PTV_L3",
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV_D11"
+    ]
+  },
+  {
+    "patient": "NH0026",
+    "organs": [
+      "BODY"
+    ]
+  },
+  {
+    "patient": "NH0027",
+    "organs": [
+      "DPTV1",
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0028",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0029",
+    "organs": [
+      "RT_LUNG",
+      "THORAX",
+      "LT_LUNG"
+    ]
+  },
+  {
+    "patient": "NH0030",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0031",
+    "organs": [
+      "BODY"
+    ]
+  },
+  {
+    "patient": "NH0032",
+    "organs": [
+      "RIGHT_KIDNEY",
+      "LEFT__KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0033",
+    "organs": [
+      "BODY",
+      "LT_KIDNEY",
+      "PELVIS",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0034",
+    "organs": [
+      "PELVIS",
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0035",
+    "organs": [
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0036",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0037",
+    "organs": [
+      "PELVIS",
+      "PTV_RARAAORTIC",
+      "LT_KIDNEY",
+      "LIVER",
+      "BOWEL",
+      "RT_KIDNEY",
+      "PANCREAS",
+      "ABDOMEN",
+      "GTV"
+    ]
+  },
+  {
+    "patient": "NH0038",
+    "organs": [
+      "PELVIS",
+      "RT_FEMUR",
+      "LT_FEMUR",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0039",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0040",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0041",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0042",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0043",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0044",
+    "organs": [
+      "Metal",
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0045",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0046",
+    "organs": [
+      "PELVIS",
+      "RING2_CM",
+      "DPTV1",
+      "RING1CM",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0047",
+    "organs": [
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0048",
+    "organs": [
+      "LT_KIDNEY",
+      "PELVISPTV",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0049",
+    "organs": [
+      "BODY"
+    ]
+  },
+  {
+    "patient": "NH0050",
+    "organs": [
+      "PELVIS",
+      "LT_FEMUR",
+      "RT_FEMUR",
+      "BOWEL",
+      "PTV",
+      "dx11",
+      "GTV",
+      "BLADDER"
+    ]
+  },
+  {
+    "patient": "NH0051",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0052",
+    "organs": []
+  },
+  {
+    "patient": "NH0053",
+    "organs": [
+      "dptv2",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0054",
+    "organs": [
+      "RECTUM",
+      "LT_FEMUR",
+      "PELVIS",
+      "RT_FEMUR",
+      "BOWEL",
+      "GENITALS",
+      "PTV_MAR",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0055",
+    "organs": [
+      "BODY",
+      "PELVIS",
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0056",
+    "organs": [
+      "PELVIS",
+      "LT_FEMUR",
+      "RT_FEMUR",
+      "BOWEL",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0057",
+    "organs": [
+      "LT_KIDNEY",
+      "PTV_LUMBAR_SIPNE",
+      "RT_KIDNEY",
+      "Metal"
+    ]
+  },
+  {
+    "patient": "NH0058",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0059",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0060",
+    "organs": [
+      "BODY",
+      "THORAX",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0061",
+    "organs": [
+      "LIVER",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0062",
+    "organs": [
+      "LIVER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0063",
+    "organs": [
+      "BODY",
+      "PELVIS",
+      "BLADDER",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0064",
+    "organs": [
+      "LT_FEMUR",
+      "PELVIS",
+      "RT_FEMUR",
+      "ID_20",
+      "PTVRING1",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0065",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0066",
+    "organs": [
+      "BODY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0067",
+    "organs": [
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0068",
+    "organs": [
+      "LT_FEMUR",
+      "RT_FEMUR",
+      "PTV",
+      "C",
+      "BLADDER"
+    ]
+  },
+  {
+    "patient": "NH0069",
+    "organs": [
+      "LT_KIDNEY",
+      "RT_KIDNEY",
+      "PTV"
+    ]
+  },
+  {
+    "patient": "NH0070",
+    "organs": []
+  }
+]
