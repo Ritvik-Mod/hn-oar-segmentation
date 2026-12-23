@@ -2,6 +2,9 @@
 
 **Automated organ-at-risk (OAR) segmentation for radiotherapy planning, on an 844-patient Indian head-and-neck CT cohort — plus an 8-experiment ablation study showing that label quality, not model architecture, is what actually drives performance.**
 
+> [!NOTE]
+> **Why this repository is new.** I did this work in an earlier repository: a first version in March 2026, the pipeline, the ablation study and the model release in July, and corrections in August. In December 2026 I did a privacy review, made sure that every patient appears only under a code, and moved the project here with a fresh history. The earlier repository is now private, and that is why everything here arrives in a few commits close together. The results and the released model are the same as before.
+
 > **The contribution is the study, not the score.** "I got 0.82 Dice" is a result. "I interrogated my own 0.82, found that ~62% of the apparent improvement was a measurement artifact, and identified what's really behind the rest" is research.
 
 ---
@@ -14,7 +17,7 @@
 | **10 minutes** | §5 (the L/R mirror bug — the best debugging story here) and §7 (the annotation gap — the best finding) |
 | **You evaluate methods** | §6 (the ablation design) and §9 (limitations) |
 | **You care about data engineering** | §3 (reverse-engineering an undocumented vendor format) |
-| **You want to run the model** | §11 (weights) — and read the `--disable_tta` warning first |
+| **You want to run the model** | §12 (weights) — and read the `--disable_tta` warning first |
 
 ---
 
@@ -119,7 +122,7 @@ Both pipelines converge on **the same per-slice `.npz` schema**, so everything d
 ### 3.3 Consolidation, QC, and the locked split
 
 - **Label standardisation** across all 126,879 files (parallel, 8 cores): canonicalises name variants (`RT_PAROTID / RIGHT_PAROTID / RT PAROTID → PAROTID_R`), drops TPS artifacts (`Foam_Core`, `Carbon_Fiber`, …), merges colliding labels by logical OR. **115,831 files modified, 0 errors.**
-- **Statistical anomaly detection** on mask pixel distributions found **12 patients** whose "parotid" masks covered the entire head (20,000+ px/slice vs a normal 500–5,000). Excluded at load time; the underlying database was not altered. In Phase 2 this was formalised as an automated QC rule: drop any gland >3× the dataset median volume.
+- **Corrupted masks:** while building the dataloader I found **12 patients** whose "parotid" masks covered the entire head (20,000+ px/slice vs a normal 500–5,000). They are excluded at load time; the underlying database was not altered. In Phase 2 I added an automatic rule for this: drop any gland >3× the dataset median volume.
 - **Patient-wise split locked with `seed=42` before any training** — all slices of a patient stay in one split, so there is no leakage. The **test set was held completely unevaluated** until the final nnU-Net phase.
 - **Performance:** the naive sequential extraction managed ~340 patients in 9 hours before RAM saturation. A `ProcessPoolExecutor` rewrite (8 cores, streaming to disk) did the remaining **724 patients in under 2 hours**.
 - **I/O:** 126,879 loose `.npz` files were an I/O disaster on the HPC filesystem. Packing them into a single 38 GB HDF5 gave **~10× faster loading**.
@@ -176,7 +179,7 @@ The diagnostic chain:
 1. **Per-case Dice was strongly bimodal** — a cluster at 0.80–0.91 and a separate cluster near zero. Median (0.595) > mean (0.503): a subset of catastrophic failures, not uniform weakness. 28 of 88 sides scored below 0.3.
 2. **Swap test:** score each case normally *and* with predictions swapped (pred-R vs GT-L). **11 of 44 cases scored 0.6–0.85 when swapped versus ~0 normally.** Affected cases came from *both* parsing pipelines (9 WC, 2 DICOM) — so not a parser bug.
 3. **L/R-agnostic Dice** (score parotid tissue, ignore which side): **mean 0.820, all 44 cases ≥ 0.60, none below 0.30.** So the model finds both glands correctly; only the *naming* is wrong on a subset.
-4. **Ruled out flipped ground truth:** a geometric relabelling pass (assign R/L by column centroid) corrected **1 of 251 cases**. If a quarter of the GT were flipped it would have corrected ~60. The flips are produced by the model, not present in the data.
+4. **Ruled out flipped ground truth:** a geometric check of the clinicians' labels (assign R/L by column centroid) changed only **1 of 251 cases**. If a quarter of the labels were flipped it would have changed ~60. So the flips come from the model, not from the data.
 5. **Root cause: nnU-Net's default left-right mirror augmentation** (plus test-time mirroring) makes L/R-distinct structures interchangeable. Isolating it confirmed the diagnosis: `--disable_tta` *alone* recovered only 0.503 → 0.564 with HD95 still ~64 mm, proving the confusion was **baked into the weights**, not just inference-time.
 6. **Fix:** retrain with a custom `nnUNetTrainer_250epochs_noMirror` (mirroring disabled) and predict with `--disable_tta`.
 
@@ -202,7 +205,7 @@ Per-side: R 0.8278 / L 0.8095. **The 5-fold ensemble is not worth it** — see E
 
 ## 6. The ablation study — eight experiments, one locked test set
 
-Rather than stop at 0.82, I ran a controlled study to find out *what actually caused it*. Rules: **one variable per experiment**, every model scored on the **same locked 43-case test set** through the same evaluator, hypotheses pre-registered before each GPU run.
+Rather than stop at 0.82, I ran a controlled study to find out *what actually caused it*. Rules: **one variable per experiment**, every model scored on the **same locked 43-case test set** through the same evaluator, hypotheses written down before each GPU run.
 
 ### All results
 
@@ -241,7 +244,7 @@ Every row was independently re-verified against the raw per-case eval CSVs, not 
 
 During review, models kept predicting **bilateral** parotids where the ground truth had only **unilateral** annotation. The obvious read is model hallucination. It isn't.
 
-**The project's clinical advisor — a practising radiation oncologist — confirmed the predictions were anatomically correct.** When a tumour is strictly one-sided, clinicians **deliberately do not contour the contralateral healthy-side parotid** — it isn't at risk in that treatment plan, and skipping it saves ~15 minutes per structure. This is a **correct clinical decision, not an annotation error.**
+**The project's clinical advisor, a practising radiation oncologist and a family member (see *Author*), reviewed the predictions and judged them anatomically correct.** No independent clinician has checked this yet. When a tumour is strictly one-sided, clinicians **deliberately do not contour the contralateral healthy-side parotid** — it isn't at risk in that treatment plan, and skipping it saves ~15 minutes per structure. This is a **correct clinical decision, not an annotation error.**
 
 It is also, quantitatively, the largest single factor in this entire project — and it hits **both sides of the ledger**:
 
@@ -342,7 +345,7 @@ phase1/                        Phase-1 from-scratch models & data engineering
   loss_function.py               0.5*Dice + 0.5*BCE, sigmoid, per-channel
 
 ablation/                      the eight-experiment controlled study
-  ABLATION_PLAN.md               design, pre-registered hypotheses, one-variable rule
+  ABLATION_PLAN.md               design, hypotheses written before each run, one-variable rule
   SYNTHESIS.md                   the full write-up (this README is its summary)
   E1..E7, P0, A1/                per-experiment code + RESULT.md + eval CSVs
   results/                       every eval.csv and per-case CSV
@@ -362,7 +365,7 @@ Some result files cite "master §…". That is my own project notebook, which is
 
 ## 12. Model weights
 
-The final model is available under [**Releases → v1.0**](https://github.com/Ritvik-Mod/hn-oar-segmentation/releases/tag/v1.0) (219 MB) — nnU-Net `3d_fullres`, no-mirror trainer, fold 0, with `plans.json`, `dataset.json`, the training log and loss curve. Unzips straight into an `nnUNet_results` tree.
+The final model is available under [**Releases → v1.0**](https://github.com/Ritvik-Mod/hn-oar-segmentation/releases/tag/v1.0) (218 MB) — nnU-Net `3d_fullres`, no-mirror trainer, fold 0, with `plans.json`, `dataset.json`, the training log and loss curve. Unzips straight into an `nnUNet_results` tree.
 
 ⚠️ **It must be run with `--disable_tta`.** This model was trained with mirror augmentation disabled; nnU-Net's default test-time mirroring reintroduces the exact left/right confusion described in §5 (Dice 0.82 → 0.50). Full usage instructions are in `README_WEIGHTS.md` inside the archive.
 
@@ -433,6 +436,6 @@ This is a research and decision-support project — **not a medical device, not 
 **Ritvik Mod** — B.Tech Computer Science & Engineering, BIT Mesra (2024–2028)
 [ritvikmod@gmail.com](mailto:ritvikmod@gmail.com) · [github.com/Ritvik-Mod](https://github.com/Ritvik-Mod)
 
-**Clinical advisor:** Dr. Hemendra Mod, radiation oncologist (20+ years' practice), who provided the ground-truth clinical judgement — including the confirmation that turned an apparent model failure into this project's central finding. *Disclosure: the clinical advisor is a family member. The clinical claims he verified are checkable against the radiotherapy literature, and the annotation-gap finding is supported independently by the quantitative evidence in §7.*
+**Clinical advisor:** Dr. Hemendra Mod, radiation oncologist (20+ years' practice), who provided the ground-truth clinical judgement — including the explanation that turned an apparent model failure into this project's central finding. *Disclosure: the clinical advisor is a family member. The clinical claims he verified are checkable against the radiotherapy literature, and the annotation-gap finding is supported independently by the quantitative evidence in §7.*
 
 Solo project: data engineering, reverse-engineering, model implementation, training, evaluation, and the ablation study.

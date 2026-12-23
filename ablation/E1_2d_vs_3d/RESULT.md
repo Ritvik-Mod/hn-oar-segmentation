@@ -13,7 +13,7 @@
 Everything except dimensionality was identical: same Dataset002, same `nnUNetTrainer_250epochs_noMirror`,
 same fold 0, same locked 43-case test set, `--disable_tta`.
 
-**The pre-registered hypothesis (below) said 2d would land 0.72–0.78. It beat that, at 0.8117.** The
+**The hypothesis written down before the run (below) said 2d would land 0.72–0.78. It beat that, at 0.8117.** The
 prediction was directionally right but understated the effect: 3D is worth even less than expected.
 Surface-Dice is effectively identical (0.8943 vs 0.8965), so 3D does not even buy boundary quality here.
 
@@ -32,7 +32,7 @@ signals the L/R mirror bug (master §15.1), confirming the no-mirror trainer reg
 
 ---
 
-## Original pre-registration (kept for the record)
+## Original hypothesis, written before the run (kept for the record)
 
 ---
 

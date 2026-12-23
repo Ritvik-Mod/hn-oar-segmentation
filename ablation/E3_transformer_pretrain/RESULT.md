@@ -53,7 +53,7 @@ pretraining… 513 parotid patients is too little for a from-scratch ViT") is no
 span **0.028 Dice** across six models. Against that: preprocessing ≈ **+0.145**, labels ≈ **+0.129** (latent).
 Model choices are ~5× less important than preprocessing and labels on this data.
 
-### Scoring the pre-registered hypothesis (recorded before the run — see below)
+### Scoring the hypothesis (recorded before the run — see below)
 
 | Prediction | Outcome |
 |---|---|
@@ -164,7 +164,7 @@ the ~2-3 h / ~$8-10 upload Track A warned about; plan it (RUNPOD_COMMANDS_TrackB
 
 ---
 
-## Hypothesis (pre-registered BEFORE the run — scored in the Interpretation section above)
+## Hypothesis (written down BEFORE the run — scored in the Interpretation section above)
 
 Both pretrained models improve over their from-scratch P0 selves, **Swin most**
 (from-scratch ViTs are the most data-starved), with boundary metrics improving too.
